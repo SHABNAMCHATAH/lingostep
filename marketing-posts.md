@@ -84,7 +84,7 @@ Mi piacerebbe sapere cosa ne pensate e cosa vorreste trovare nei livelli success
 
 (Stessa cosa per il tedesco: https://lingostep.it/free/german/)
 
-## 7. Reddit: r/ItaliaStudenti, r/language_exchange, r/ItalyInformatica non serve; usa r/italy solo se il regolamento lo permette
+## 7. Reddit: r/italy o r/ItaliaStudenti (solo se il regolamento permette di condividere risorse)
 
 Titolo: Ho fatto delle schede interattive gratuite di inglese e tedesco con correzione immediata e audio. Feedback?
 
