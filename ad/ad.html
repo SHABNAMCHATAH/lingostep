@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lingostep ad</title>
+<style>
+  :root{
+    --paper:#f6efe3; --ink:#1f2a44; --accent:#d9532b; --green:#2f9e6b; --red:#d6403a; --soft:#fffaf1; --blue:#3b6fd8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper);font-family:'Inter','Inter Display',sans-serif;color:var(--ink)}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+    background:radial-gradient(1200px 900px at 20% 10%,#fff6e6 0%,var(--paper) 55%,#efe3cf 100%)}
+  .blob{position:absolute;border-radius:50%;filter:blur(8px);opacity:.55}
+  .scene{position:absolute;inset:0;opacity:0}
+  .abs{position:absolute}
+  .center{left:0;right:0;text-align:center}
+
+  /* floating greeting cards */
+  .gcard{position:absolute;width:300px;height:190px;border-radius:28px;background:var(--soft);
+    box-shadow:0 30px 60px rgba(31,42,68,.18),0 4px 0 rgba(31,42,68,.06);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;font-weight:800;font-size:64px;letter-spacing:-1px}
+  .gcard small{font-size:24px;font-weight:600;opacity:.55;margin-top:6px;letter-spacing:.5px}
+
+  .big{font-weight:900;letter-spacing:-3px;line-height:1.02}
+  .stamp{display:inline-block;border:10px solid var(--red);color:var(--red);padding:6px 38px;border-radius:20px;
+    font-weight:900;font-size:130px;letter-spacing:2px;text-transform:uppercase;transform:rotate(-7deg)}
+
+  /* worksheet card */
+  #sheetWrap{position:absolute;left:90px;top:520px;width:900px;perspective:1800px}
+  #sheet{width:900px;border-radius:36px;background:var(--soft);padding:50px 56px 56px;
+    box-shadow:0 60px 90px rgba(31,42,68,.28),0 6px 0 rgba(31,42,68,.07);transform-style:preserve-3d}
+  .sheethead{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:28px;opacity:.7;margin-bottom:34px}
+  .tag{background:var(--ink);color:#fff;border-radius:999px;padding:8px 22px;font-size:24px;font-weight:700;opacity:1}
+  .prompt{font-size:30px;font-weight:600;opacity:.6;margin-bottom:14px}
+  .sentence,.why{font-feature-settings:'cv08'}
+  .sentence{font-size:68px;font-weight:800;letter-spacing:-1.5px;line-height:1.15;display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+  .field{display:inline-block;min-width:230px;height:96px;border-radius:20px;border:5px solid var(--ink);background:#fff;
+    padding:0 24px;font-size:64px;line-height:86px;font-weight:800;text-align:center;position:relative}
+  .field.bad{border-color:var(--red);background:#fdeceb;color:var(--red)}
+  .field.good{border-color:var(--green);background:#e8f6ee;color:var(--green)}
+  .caret{display:inline-block;width:5px;height:60px;background:var(--ink);vertical-align:middle;margin-left:4px}
+  .banner{margin-top:34px;border-radius:22px;padding:22px 28px;font-weight:800;font-size:40px;display:flex;align-items:center;gap:18px;overflow:hidden}
+  .banner.bad{background:#fdeceb;color:var(--red)}
+  .banner.good{background:#e8f6ee;color:var(--green)}
+  .why{margin-top:22px;border-radius:22px;background:#eaf0fd;color:#1d3f91;padding:24px 28px;font-size:38px;font-weight:600;line-height:1.3;overflow:hidden}
+  .why b{font-weight:900}
+  .speaker{position:absolute;right:56px;top:96px}
+  .pill{display:flex;align-items:center;gap:30px;background:var(--soft);border-radius:36px;padding:34px 44px;
+    box-shadow:0 24px 50px rgba(31,42,68,.16);font-size:56px;font-weight:800;letter-spacing:-1px;margin:0 70px 34px}
+  .pill .ic{flex:0 0 100px;height:100px;border-radius:28px;display:flex;align-items:center;justify-content:center}
+  .chip{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:14px 34px;font-size:40px;font-weight:700;margin:8px}
+  .cta{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:34px 90px;font-size:88px;font-weight:900;letter-spacing:-2px;
+    box-shadow:0 26px 0 #a83c1b,0 40px 60px rgba(217,83,43,.35)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" id="b1" style="width:700px;height:700px;background:#ffd9a8;left:-200px;top:-100px"></div>
+  <div class="blob" id="b2" style="width:620px;height:620px;background:#cfe0ff;right:-220px;top:700px"></div>
+  <div class="blob" id="b3" style="width:560px;height:560px;background:#ffc9b8;left:100px;bottom:-240px"></div>
+
+  <!-- SCENE 1: hook -->
+  <div class="scene" id="s1">
+    <div class="gcard" id="g0" style="left:60px;top:140px;color:#d9532b">Ciao<small>ITALIANO</small></div>
+    <div class="gcard" id="g1" style="left:720px;top:210px;color:#3b6fd8">Bonjour<small>FRANÇAIS</small></div>
+    <div class="gcard" id="g2" style="left:40px;top:1420px;color:#2f9e6b">Hallo<small>DEUTSCH</small></div>
+    <div class="gcard" id="g3" style="left:740px;top:1480px;color:#c2371f">Hola<small>ESPAÑOL</small></div>
+    <div class="gcard" id="g4" style="left:380px;top:1640px;color:#1f2a44">Привет<small>РУССКИЙ</small></div>
+    <div class="abs center big" id="h1" style="top:640px;font-size:150px">Wrong<br>answer?</div>
+    <div class="abs center" id="h2" style="top:1010px;font-size:64px;font-weight:700">Most worksheets just say…</div>
+    <div class="abs center" id="h3" style="top:1110px"><span class="stamp">Wrong.</span></div>
+  </div>
+
+  <!-- SCENE 2: demo -->
+  <div class="scene" id="s2">
+    <div class="abs center big" id="d1" style="top:170px;font-size:104px;padding:0 60px">Lingostep tells<br>you <span style="color:var(--accent)">why.</span></div>
+    <div id="sheetWrap"><div id="sheet">
+      <div class="sheethead"><span>Worksheet 1</span><span class="tag">Italian · A1</span></div>
+      <div class="prompt">Complete the sentence</div>
+      <div class="sentence"><span>Io</span><span class="field" id="field"><span id="ftext"></span><span class="caret" id="caret"></span></span><span>di Parma.</span></div>
+      <div class="banner bad" id="bad" style="height:0;padding-top:0;padding-bottom:0;margin-top:0;opacity:0">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#d6403a" stroke-width="3.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>Not quite
+      </div>
+      <div class="why" id="why" style="height:0;padding-top:0;padding-bottom:0;margin-top:0;opacity:0">
+        <b>Why?</b> “Io” (I) goes with <b>sono</b>. “Sei” is for “tu” (you).
+      </div>
+      <div class="banner good" id="good" style="height:0;padding-top:0;padding-bottom:0;margin-top:0;opacity:0">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#2f9e6b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Correct!
+      </div>
+      <div class="speaker" id="spk">
+        <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#1f2a44" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="#1f2a44"/>
+          <path id="w1" d="M15 9.2a4 4 0 0 1 0 5.6"/><path id="w2" d="M17.6 6.6a8 8 0 0 1 0 10.8"/>
+        </svg>
+      </div>
+    </div></div>
+    <div class="abs center" id="d2" style="top:1500px;font-size:62px;font-weight:800;padding:0 80px">Instant correction. Clear explanation.<br><span style="color:var(--accent)">Every sentence read aloud.</span></div>
+  </div>
+
+  <!-- SCENE 3: features -->
+  <div class="scene" id="s3">
+    <div class="abs center big" id="f0" style="top:230px;font-size:110px;padding:0 60px">Learn it<br>for real.</div>
+    <div class="abs" style="left:0;right:0;top:640px">
+      <div class="pill" id="p1"><div class="ic" style="background:#fff0d6"><svg width="64" height="64" viewBox="0 0 24 24" fill="#d9532b"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></div>Instant corrections</div>
+      <div class="pill" id="p2"><div class="ic" style="background:#e4ecff"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#3b6fd8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.2 1 2.1v.3h6v-.3c0-.9.3-1.5 1-2.1A6.5 6.5 0 0 0 12 3z"/></svg></div>Explains <u style="text-decoration-color:#d9532b;text-decoration-thickness:6px">why</u></div>
+      <div class="pill" id="p3"><div class="ic" style="background:#e3f5ea"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#2f9e6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="#2f9e6b"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></div>Audio, every sentence</div>
+    </div>
+    <div class="abs center" id="langs" style="top:1330px;padding:0 60px">
+      <span class="chip">Italian</span><span class="chip">French</span><span class="chip">German</span><span class="chip">Spanish</span><span class="chip">Russian</span>
+    </div>
+    <div class="abs center" id="f9" style="top:1560px;font-size:50px;font-weight:700;opacity:.7">Workbooks for English speakers</div>
+  </div>
+
+  <!-- SCENE 4: CTA -->
+  <div class="scene" id="s4">
+    <div class="abs center" id="c0" style="top:260px;font-size:84px;font-weight:900;letter-spacing:-2px"><span style="color:var(--accent)">Lingo</span>step</div>
+    <div class="abs center big" id="c1" style="top:520px;font-size:136px;padding:0 50px">Try your first<br>A1 worksheet<br><span style="color:var(--green)">FREE.</span></div>
+    <div class="abs center" id="c2" style="top:1160px;font-size:58px;font-weight:700">No sign-up. No email.</div>
+    <div class="abs center" id="c3" style="top:1320px"><span class="cta">lingostep.it</span></div>
+    <div class="abs center" id="c4" style="top:1640px;font-size:46px;font-weight:700;opacity:.65">Italian · French · German · Spanish · Russian</div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const pr=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eb=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const ei=x=>x*x*x;
+const fade=(t,a,b,c,d)=>Math.min(pr(t,a,b),1-pr(t,c,d)); // in a-b, out c-d
+function show(el,o){el.style.opacity=o;el.style.visibility=o<=0.001?'hidden':'visible'}
+function tr(el,x,y,s,r){el.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`}
+function pop(el,t,a,dur=.5,from=40){ // slide up + fade + overshoot
+  const p=pr(t,a,a+dur); show(el,eo(clamp(p*1.6)));
+  el.style.transform=`translateY(${(1-eo(p))*from}px) scale(${.9+.1*eb(p)})`;
+}
+
+const FIELD='field', typed1='sei', typed2='sono';
+function render(t){
+  // background blobs drift
+  tr($('b1'),Math.sin(t*.5)*60,Math.cos(t*.4)*50,1+Math.sin(t*.6)*.05,0);
+  tr($('b2'),Math.cos(t*.45)*70,Math.sin(t*.35)*60,1,0);
+  tr($('b3'),Math.sin(t*.3)*80,Math.cos(t*.5)*40,1,0);
+
+  // ---------- Scene 1 (0 – 4.6)
+  const s1=$('s1'); const o1=1-pr(t,4.1,4.6); show(s1,t<4.7?o1:0);
+  if(t<4.7){
+    ['g0','g1','g2','g3','g4'].forEach((id,i)=>{
+      const el=$(id); const a=.05+i*.12; const p=eo(pr(t,a,a+.7));
+      const bob=Math.sin(t*1.6+i*1.3)*16;
+      const rx=Math.sin(t*1.1+i)*16, ry=Math.cos(t*.9+i*.7)*22;
+      el.style.opacity=clamp(p*1.5);
+      el.style.transform=`perspective(900px) translateY(${(1-p)*(i<2?-260:260)+bob}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${(i%2?3:-3)}deg) scale(${.7+.3*p})`;
+    });
+    pop($('h1'),t,.35,.7,60);
+    // h1 shakes a bit, then lifts
+    const lift=eo(pr(t,1.9,2.6)); $('h1').style.top=(640-lift*150)+'px';
+    pop($('h2'),t,2.2,.5,30);
+    const st=$('h3'); const p=pr(t,3.0,3.3); show(st,p>0?1:0);
+    st.style.transform=`scale(${p>0?1+(1-eo(p))*3.2:1}) rotate(${(1-eo(p))*16}deg)`;
+    st.style.opacity=p>0?clamp(p*3):0;
+  }
+
+  // ---------- Scene 2 (4.2 – 10.9)
+  const s2=$('s2'); const o2=Math.min(pr(t,4.2,4.8),1-pr(t,10.4,10.9)); show(s2,o2);
+  if(t>4.1&&t<11){
+    pop($('d1'),t,4.5,.6,50);
+    const w=$('sheetWrap'); const pin=eo(pr(t,4.8,5.5));
+    w.style.opacity=clamp(pin*1.5);
+    const sheet=$('sheet');
+    const rx=10-4*Math.sin((t-4.8)*.5), ry=-12+8*Math.sin((t-4.8)*.55);
+    sheet.style.transform=`translateY(${(1-pin)*160}px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${.9+.1*pin})`;
+    // typing 'sei' 5.6–6.2
+    let txt='', state='';
+    if(t<6.6){ const n=clamp(Math.floor((t-5.6)/.2)+1,0,3); txt=t>=5.6?typed1.slice(0,n):''; }
+    else if(t<8.3){ txt=typed1; state='bad'; }
+    else { const n=clamp(Math.floor((t-8.3)/.18)+1,0,4); txt=typed2.slice(0,n); state=(t>8.3+.18*4)?'good':''; }
+    if(t>=8.3&&t<8.3){}
+    const f=$('field'); f.className='field'+(state?' '+state:'');
+    $('ftext').textContent=txt;
+    $('caret').style.display=(state||Math.floor(t*2.2)%2)?'none':'inline-block';
+    // field shake on wrong
+    let shake=0; if(t>6.6&&t<7.1){shake=Math.sin((t-6.6)*70)*14*(1-pr(t,6.6,7.1));}
+    f.style.transform=`translateX(${shake}px)`;
+    // banners: bad 6.6–8.3, why 7.2–8.3, good 9.0–
+    const grow=(el,a,b,h,mt,p0)=>{const p=eo(pr(t,a,b)); el.style.opacity=clamp(p*1.4); el.style.height=(p*h)+'px'; el.style.marginTop=(p*mt)+'px'; el.style.paddingTop=el.style.paddingBottom=(p*p0)+'px'; return p};
+    const badP = t<8.3 ? eo(pr(t,6.6,6.9)) : 1-eo(pr(t,8.3,8.6));
+    const whyP = t<8.3 ? eo(pr(t,7.15,7.6)) : 1-eo(pr(t,8.3,8.6));
+    const goodP= eo(pr(t,9.05,9.4));
+    const apply=(el,p,h,mt,pd)=>{el.style.opacity=clamp(p*1.4);el.style.height=(p*h)+'px';el.style.marginTop=(p*mt)+'px';el.style.paddingTop=el.style.paddingBottom=(p*pd)+'px'};
+    apply($('bad'),badP,104,34,22); apply($('why'),whyP,156,22,24); apply($('good'),goodP,104,34,22);
+    // speaker pulses after 'Correct'
+    const sp=$('spk'); const on=t>9.4;
+    const pulse=on?1+.12*Math.abs(Math.sin((t-9.4)*7)):1;
+    sp.style.transform=`scale(${pulse})`;
+    $('w1').style.opacity=on?(Math.sin((t-9.4)*8)>-.3?1:.2):.35;
+    $('w2').style.opacity=on?(Math.sin((t-9.4)*8-1)>-.3?1:.2):.2;
+    pop($('d2'),t,9.7,.5,30);
+  }
+
+  // ---------- Scene 3 (10.4 – 13.3)
+  const s3=$('s3'); const o3=Math.min(pr(t,10.5,11.0),1-pr(t,13.0,13.4)); show(s3,o3);
+  if(t>10.4&&t<13.5){
+    pop($('f0'),t,10.7,.5,50);
+    pop($('p1'),t,11.1,.45,70); pop($('p2'),t,11.4,.45,70); pop($('p3'),t,11.7,.45,70);
+    pop($('langs'),t,12.1,.45,40); pop($('f9'),t,12.4,.4,20);
+  }
+
+  // ---------- Scene 4 (13.0 – 16)
+  const s4=$('s4'); const o4=pr(t,13.0,13.5); show(s4,o4);
+  if(t>12.9){
+    pop($('c0'),t,13.2,.5,40);
+    pop($('c1'),t,13.5,.6,60);
+    pop($('c2'),t,14.2,.45,30);
+    const p=eo(pr(t,14.5,15.0)); const c3=$('c3'); c3.style.opacity=clamp(p*1.5);
+    const beat=1+.06*Math.abs(Math.sin((t-15)*5))*(t>15?1:0);
+    c3.style.transform=`translateY(${(1-p)*80}px) scale(${(.8+.2*eb(p))*beat})`;
+    pop($('c4'),t,15.1,.4,20);
+  }
+}
+window.render=render; render(0);
+</script>
+</body>
+</html>
