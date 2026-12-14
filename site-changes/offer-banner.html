@@ -1,0 +1,107 @@
+<!--
+  LINGOSTEP · "Buy 1 workbook, get 2 word packs FREE" offer
+  Two pieces for the homepage (index.html). Both use the site's own colours,
+  fonts and the EN/IT switch (the .en / .it spans), so nothing else is needed.
+
+  PIECE 1 · the moving ribbon at the very top
+    Paste it right after the <body> tag line, BEFORE  <a class="skip" href="#start">.
+
+  PIECE 2 · the offer box in the hero
+    Paste it inside <div class="hero-copy">, right AFTER the  <div class="ctas"> ... </div>  block
+    (the "Start here" / "Test your level" buttons).
+
+  The "Talk to the tutor" links open the AI tutor chat that tutor.js already adds to the page.
+-->
+
+<!-- ===================== PIECE 1 · moving ribbon ===================== -->
+<style>
+.lso-ribbon{position:relative;z-index:51;background:linear-gradient(90deg,#6d1a3c,#8a2450 50%,#6d1a3c);color:#fff;font:600 15px/1.2 var(--f-ui,"Figtree",system-ui,sans-serif);overflow:hidden;border-bottom:3px solid var(--gold,#f0ad3c)}
+.lso-ribbon a{color:inherit;text-decoration:none}
+.lso-track{display:flex;width:max-content;animation:lso-run 38s linear infinite}
+.lso-ribbon:hover .lso-track,.lso-ribbon:focus-within .lso-track{animation-play-state:paused}
+.lso-set{display:flex;align-items:center;flex:none}
+.lso-item{display:inline-flex;align-items:center;gap:8px;padding:11px 26px;white-space:nowrap}
+.lso-item:hover{background:rgba(255,255,255,.1)}
+.lso-item:focus-visible{outline:3px solid var(--gold,#f0ad3c);outline-offset:-3px}
+.lso-item b{color:var(--gold,#f0ad3c);font-weight:800;letter-spacing:.02em}
+.lso-pill{background:var(--gold,#f0ad3c);color:#3b0d20;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.lso-dot{color:var(--gold,#f0ad3c);opacity:.8}
+@keyframes lso-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* people who turn off motion get a still, centred line instead */
+@media (prefers-reduced-motion:reduce){
+  .lso-track{animation:none;width:auto;justify-content:center;flex-wrap:wrap}
+  .lso-set+.lso-set{display:none}
+  .lso-set{flex-wrap:wrap;justify-content:center}
+}
+@media (max-width:600px){.lso-ribbon{font-size:14px}.lso-item{padding:10px 18px}.lso-track{animation-duration:28s}}
+</style>
+
+<div class="lso-ribbon" role="region" aria-label="Special offer">
+  <div class="lso-track">
+    <div class="lso-set">
+      <a class="lso-item" href="#shop"><span class="lso-pill"><span class="en">Offer</span><span class="it">Offerta</span></span> 🎁 <span class="en">Buy 1 workbook, get <b>2 word packs FREE</b></span><span class="it">Compra 1 workbook, ricevi <b>2 pacchetti di parole GRATIS</b></span></a>
+      <span class="lso-dot" aria-hidden="true">✦</span>
+      <a class="lso-item js-lso-tutor" href="#shop">💬 <span class="en">Need help? <b>Talk to our AI tutor</b></span><span class="it">Hai bisogno di aiuto? <b>Parla con il nostro tutor IA</b></span></a>
+      <span class="lso-dot" aria-hidden="true">✦</span>
+      <a class="lso-item" href="/word-packs/">🖼️ <span class="en"><b>19 picture word packs</b> in 6 languages</span><span class="it"><b>19 pacchetti di parole illustrati</b> in 6 lingue</span></a>
+      <span class="lso-dot" aria-hidden="true">✦</span>
+      <a class="lso-item" href="#shop">🛒 <span class="en">Pay once, keep it forever · <b>Shop now →</b></span><span class="it">Paghi una volta, è tuo per sempre · <b>Acquista ora →</b></span></a>
+      <span class="lso-dot" aria-hidden="true">✦</span>
+    </div>
+    <!-- same items again so the loop never shows a gap (hidden from screen readers) -->
+    <div class="lso-set" aria-hidden="true">
+      <a class="lso-item" href="#shop" tabindex="-1"><span class="lso-pill"><span class="en">Offer</span><span class="it">Offerta</span></span> 🎁 <span class="en">Buy 1 workbook, get <b>2 word packs FREE</b></span><span class="it">Compra 1 workbook, ricevi <b>2 pacchetti di parole GRATIS</b></span></a>
+      <span class="lso-dot">✦</span>
+      <a class="lso-item js-lso-tutor" href="#shop" tabindex="-1">💬 <span class="en">Need help? <b>Talk to our AI tutor</b></span><span class="it">Hai bisogno di aiuto? <b>Parla con il nostro tutor IA</b></span></a>
+      <span class="lso-dot">✦</span>
+      <a class="lso-item" href="/word-packs/" tabindex="-1">🖼️ <span class="en"><b>19 picture word packs</b> in 6 languages</span><span class="it"><b>19 pacchetti di parole illustrati</b> in 6 lingue</span></a>
+      <span class="lso-dot">✦</span>
+      <a class="lso-item" href="#shop" tabindex="-1">🛒 <span class="en">Pay once, keep it forever · <b>Shop now →</b></span><span class="it">Paghi una volta, è tuo per sempre · <b>Acquista ora →</b></span></a>
+      <span class="lso-dot">✦</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PIECE 2 · offer box in the hero ===================== -->
+<style>
+.lso-deal{position:relative;margin:26px 0 6px;padding:20px 22px 20px;border-radius:18px;background:var(--card,#fffdf8);border:2px solid var(--plum,#6d1a3c);box-shadow:0 18px 40px -18px rgba(109,26,60,.55);max-width:520px;animation:lso-pop .6s var(--ease,ease) both .2s}
+.lso-deal::before{content:"";position:absolute;inset:-2px;border-radius:18px;pointer-events:none;box-shadow:0 0 0 0 rgba(240,173,60,.6);animation:lso-glow 2.6s ease-out infinite 1s}
+.lso-tag{position:absolute;top:-14px;left:18px;background:var(--gold,#f0ad3c);color:#3b0d20;font:800 12.5px/1 var(--f-ui,"Figtree",sans-serif);text-transform:uppercase;letter-spacing:.08em;padding:7px 12px;border-radius:999px;transform:rotate(-2deg)}
+.lso-deal h2{margin:4px 0 6px;font:800 clamp(22px,3vw,28px)/1.15 var(--f-disp,"Bricolage Grotesque",sans-serif);color:var(--ink,#231a1d)}
+.lso-deal h2 em{font-style:normal;color:var(--plum,#6d1a3c);background:linear-gradient(transparent 62%,rgba(240,173,60,.55) 62%)}
+.lso-deal p{margin:0 0 14px;color:var(--ink-2,#5b4f53);font-size:15.5px;line-height:1.5}
+.lso-math{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;font:700 14.5px/1.2 var(--f-ui,"Figtree",sans-serif)}
+.lso-math>span{padding:7px 11px;border-radius:10px;background:var(--plum-soft,rgba(109,26,60,.08));color:var(--plum,#6d1a3c)}
+.lso-math>.free{background:var(--gold,#f0ad3c);color:#3b0d20}
+.lso-math i{font-style:normal;color:var(--ink-3,#756a6d);font-weight:800}
+.lso-btns{display:flex;flex-wrap:wrap;gap:10px}
+.lso-btns .btn{display:inline-flex;align-items:center;gap:6px}
+@keyframes lso-pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes lso-glow{0%{box-shadow:0 0 0 0 rgba(240,173,60,.6)}70%{box-shadow:0 0 0 14px rgba(240,173,60,0)}100%{box-shadow:0 0 0 0 rgba(240,173,60,0)}}
+</style>
+
+<aside class="lso-deal" aria-labelledby="lso-deal-h">
+  <span class="lso-tag"><span class="en">🎁 Special offer</span><span class="it">🎁 Offerta speciale</span></span>
+  <h2 id="lso-deal-h"><span class="en">Buy 1 workbook, get <em>2 word packs FREE</em></span><span class="it">Compra 1 workbook, ricevi <em>2 pacchetti di parole GRATIS</em></span></h2>
+  <p><span class="en">Choose any 2 of our 19 picture word packs (60 words each, in 6 languages). Stuck on an exercise? Our AI tutor explains it to you, 60 messages a day.</span><span class="it">Scegli 2 dei nostri 19 pacchetti di parole illustrati (60 parole ciascuno, in 6 lingue). Bloccato su un esercizio? Il nostro tutor IA te lo spiega, 60 messaggi al giorno.</span></p>
+  <div class="lso-math" aria-hidden="true">
+    <span><span class="en">1 workbook</span><span class="it">1 workbook</span></span><i>+</i>
+    <span class="free"><span class="en">2 word packs FREE</span><span class="it">2 pacchetti GRATIS</span></span><i>+</i>
+    <span class="free"><span class="en">AI tutor</span><span class="it">Tutor IA</span></span>
+  </div>
+  <div class="lso-btns">
+    <a class="btn primary" href="#shop"><span class="en">Get the offer</span><span class="it">Prendi l'offerta</span> →</a>
+    <a class="btn line js-lso-tutor" href="#shop">💬 <span class="en">Talk to the tutor</span><span class="it">Parla con il tutor</span></a>
+  </div>
+</aside>
+
+<script>
+/* "Talk to the tutor" opens the chat bubble that tutor.js adds.
+   If the chat is not on the page for some reason, the link falls back to the shop (#shop). */
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest(".js-lso-tutor");
+  if (!a) return;
+  var bubble = document.querySelector(".lst-btn");
+  if (bubble) { e.preventDefault(); bubble.click(); }
+});
+</script>
